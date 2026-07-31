@@ -1,18 +1,20 @@
 :root {
-  /* Colors */
-  --green-deep: #1b4332;
-  --green-mid: #2d6a4f;
-  --green-fresh: #52b788;
-  --green-light: #b7e4c7;
-  --green-pale: #d8f3dc;
-  --cream: #f9f6ef;
-  --ink: #1a1a1a;
-  --ink-soft: #4a4a4a;
-  --gold: #c9a84c;
+  /* Colors — from final Figma draft */
+  --green-deep: #003a03;
+  --green-mid: #2e6b27;
+  --green-fresh: #91d883;
+  --green-light: #b0f49f;
+  --green-pale: #c0c9b9;
+  --cream: #fff9e6;
+  --cream-warm: #f4eed6;
+  --cream-card: #faf4dc;
+  --ink: #1e1c0e;
+  --ink-soft: #41493d;
+  --neon: #95ff00;
   --white: #ffffff;
 
-  /* Typography */
-  --font-display: 'DM Serif Display', serif;
+  /* Typography — sans-serif only for a modern, web-friendly feel */
+  --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-label: 'Space Grotesk', sans-serif;
 

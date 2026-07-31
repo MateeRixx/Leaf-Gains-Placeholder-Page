@@ -1,0 +1,50 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--cream-card);
+  border: 1px solid var(--green-pale);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(0, 58, 3, 0.12);
+}
+
+.tag {
+  align-self: flex-start;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.title {
+  font-size: 1.4rem;
+  color: var(--green-deep);
+  margin-top: var(--space-md);
+}
+
+.excerpt {
+  margin-top: var(--space-sm);
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.meta {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  display: flex;
+  gap: var(--space-md);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
