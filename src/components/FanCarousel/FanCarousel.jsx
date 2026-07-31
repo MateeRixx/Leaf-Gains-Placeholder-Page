@@ -124,7 +124,7 @@ export default function FanCarousel({ cards = marketCards }) {
       onEnter: () => callbacksRef.current.in(),
       onLeaveBack: () => callbacksRef.current.out(),
       onRefresh: (self) => {
-        if (self.progress > 0 && self.progress < 1) callbacksRef.current.in()
+        if (self.isActive) callbacksRef.current.in()
       },
     })
 
@@ -182,14 +182,25 @@ export default function FanCarousel({ cards = marketCards }) {
       startY = 0
     }
 
+    const onPointerCancel = () => {
+      if (dragging) {
+        gsap.to(track, { x: 0, duration: 0.4, ease: 'power2.out' })
+      }
+      dragging = false
+      startX = 0
+      startY = 0
+    }
+
     track.addEventListener('pointerdown', onPointerDown)
     window.addEventListener('pointermove', onPointerMove)
     window.addEventListener('pointerup', onPointerUp)
+    window.addEventListener('pointercancel', onPointerCancel)
 
     return () => {
       track.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerup', onPointerUp)
+      window.removeEventListener('pointercancel', onPointerCancel)
     }
   }, [totalCards])
 
