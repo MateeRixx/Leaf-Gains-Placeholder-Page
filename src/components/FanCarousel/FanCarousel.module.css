@@ -40,12 +40,14 @@
   position: relative;
   width: 320px;
   height: 420px;
+  touch-action: pan-y;
 }
 
 .cardWrap {
   position: absolute;
   top: 0;
   left: 0;
+  touch-action: pan-y;
 }
 
 .dots {

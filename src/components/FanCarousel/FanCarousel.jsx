@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Draggable } from 'gsap/Draggable'
 import MarketCard from '../MarketCard/MarketCard'
 import { marketCards } from '../../data/cards'
 import styles from './FanCarousel.module.css'
 
-gsap.registerPlugin(ScrollTrigger, Draggable)
+gsap.registerPlugin(ScrollTrigger)
 
 const getFanParams = () => {
   const width = typeof window !== 'undefined' ? window.innerWidth : 1200
@@ -124,6 +123,9 @@ export default function FanCarousel({ cards = marketCards }) {
       pin: true,
       onEnter: () => callbacksRef.current.in(),
       onLeaveBack: () => callbacksRef.current.out(),
+      onRefresh: (self) => {
+        if (self.progress > 0 && self.progress < 1) callbacksRef.current.in()
+      },
     })
 
     return () => trigger.kill()
@@ -137,30 +139,58 @@ export default function FanCarousel({ cards = marketCards }) {
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
-    let startX = 0
 
-    const draggable = Draggable.create(track, {
-      type: 'x',
-      inertia: true,
-      minimumMovement: 10,
-      allowNativeTouchScrolling: true,
-      onDragStart() {
-        startX = this.x
-      },
-      onDragEnd() {
-        const delta = this.x - startX
-        if (Math.abs(delta) >= 8) dragMovedRef.current = true
-        if (!activeRef.current) return
-        if (delta < -50) {
-          setActiveIndex((prev) => Math.min(prev + 1, totalCards - 1))
-        } else if (delta > 50) {
-          setActiveIndex((prev) => Math.max(prev - 1, 0))
+    let startX = 0
+    let startY = 0
+    let dragging = false
+
+    const onPointerDown = (e) => {
+      startX = e.clientX
+      startY = e.clientY
+      dragging = false
+      dragMovedRef.current = false
+    }
+
+    const onPointerMove = (e) => {
+      if (startX === 0 && startY === 0) return
+      const dx = e.clientX - startX
+      if (!dragging && Math.abs(dx) > 8) {
+        dragging = true
+      }
+      if (dragging && activeRef.current) {
+        gsap.set(track, { x: dx })
+      }
+    }
+
+    const onPointerUp = (e) => {
+      if (startX === 0 && startY === 0) return
+      const dx = e.clientX - startX
+      const dy = e.clientY - startY
+      if (dragging) {
+        dragMovedRef.current = true
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && activeRef.current) {
+          if (dx < 0) {
+            setActiveIndex((prev) => Math.min(prev + 1, totalCards - 1))
+          } else {
+            setActiveIndex((prev) => Math.max(prev - 1, 0))
+          }
         }
         gsap.to(track, { x: 0, duration: 0.5, ease: 'power3.out' })
-      },
-    })[0]
+      }
+      dragging = false
+      startX = 0
+      startY = 0
+    }
 
-    return () => draggable.kill()
+    track.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('pointermove', onPointerMove)
+    window.addEventListener('pointerup', onPointerUp)
+
+    return () => {
+      track.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointerup', onPointerUp)
+    }
   }, [totalCards])
 
   useEffect(() => {
